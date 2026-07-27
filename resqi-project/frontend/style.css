@@ -1,0 +1,359 @@
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap');
+
+:root {
+  --bg: #131418;
+  --panel: #1E1F24;
+  --panel-alt: #26282F;
+  --border: #34363D;
+  --text: #E8EAED;
+  --text-muted: #9AA0A6;
+  --text-dim: #6C7076;
+
+  --blue: #8AB4F8;
+  --safe: #81C995;
+  --caution: #FDD663;
+  --danger: #F28B82;
+
+  --font: 'Google Sans', Roboto, -apple-system, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+/* ---------------- Top bar ---------------- */
+
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 16px 20px;
+}
+
+.brand { font-size: 1.2rem; font-weight: 700; }
+.brand span { color: var(--blue); }
+
+.header-actions { display: flex; align-items: center; gap: 14px; font-size: 0.85rem; color: var(--text-muted); }
+
+.ghost-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  padding: 7px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 0.82rem;
+}
+.ghost-btn:hover { border-color: var(--danger); color: var(--danger); }
+
+/* ---------------- Weather hero ---------------- */
+
+.weather-hero {
+  max-width: 720px;
+  margin: 8px auto 20px auto;
+  padding: 32px 24px;
+  text-align: center;
+}
+
+.hero-location {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.hero-temp {
+  font-size: 5rem;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -2px;
+}
+
+.hero-condition {
+  font-size: 1.15rem;
+  color: var(--text-muted);
+  margin-top: 6px;
+}
+
+.hero-chips {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 22px;
+  flex-wrap: wrap;
+}
+
+.hero-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.hero-chip .chip-value { font-size: 1.05rem; font-weight: 500; }
+.hero-chip .chip-label { font-size: 0.72rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.5px; }
+
+/* ---------------- Risk banner ---------------- */
+
+.risk-banner {
+  max-width: 720px;
+  margin: 0 auto 16px auto;
+  padding: 0 20px;
+}
+
+.risk-banner-inner {
+  border-radius: 12px;
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid var(--border);
+  background: var(--panel);
+}
+
+.risk-banner-inner.LOW { border-color: var(--safe); }
+.risk-banner-inner.MEDIUM { border-color: var(--caution); }
+.risk-banner-inner.HIGH { border-color: var(--danger); background: rgba(242, 139, 130, 0.08); }
+
+.risk-tag {
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+.risk-tag.LOW { color: var(--safe); }
+.risk-tag.MEDIUM { color: var(--caution); }
+.risk-tag.HIGH { color: var(--danger); }
+
+.risk-sub { color: var(--text-muted); font-size: 0.85rem; margin-top: 2px; }
+
+/* ---------------- Sections ---------------- */
+
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 20px 40px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.panel h2 {
+  font-size: 1rem;
+  font-weight: 500;
+  margin-bottom: 14px;
+  color: var(--text);
+}
+
+/* ---------------- Map ---------------- */
+
+#map { height: 320px; border-radius: 12px; overflow: hidden; }
+
+.quake-icon {
+  background: var(--danger);
+  border-radius: 50%;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 4px rgba(242, 139, 130, 0.25);
+}
+
+/* ---------------- Precautions ---------------- */
+
+.precaution-type {
+  display: inline-block;
+  background: var(--panel-alt);
+  color: var(--blue);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  margin-bottom: 12px;
+}
+
+.precaution-list { list-style: none; }
+.precaution-list li {
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  display: flex;
+  gap: 10px;
+}
+.precaution-list li::before { content: "✓"; color: var(--safe); font-weight: 700; }
+
+/* ---------------- SOS + safe route module ---------------- */
+
+.sos-panel {
+  background: linear-gradient(135deg, rgba(242, 139, 130, 0.12), rgba(242, 139, 130, 0.03));
+  border: 1px solid var(--danger);
+}
+
+.sos-btn {
+  width: 100%;
+  background: var(--danger);
+  color: #131418;
+  border: none;
+  padding: 16px;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  margin-bottom: 10px;
+}
+.sos-btn:hover { opacity: 0.9; }
+
+.route-btn {
+  width: 100%;
+  background: var(--panel-alt);
+  color: var(--blue);
+  border: 1px solid var(--blue);
+  padding: 14px;
+  border-radius: 12px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+.route-btn:hover { background: rgba(138, 180, 248, 0.1); }
+
+.sos-status, .route-status {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  margin-top: 10px;
+  min-height: 1.2em;
+}
+
+/* ---------------- Lists ---------------- */
+
+.data-list { list-style: none; max-height: 260px; overflow-y: auto; }
+.data-list li {
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+  font-size: 0.88rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.data-list li:first-child { border-top: none; }
+
+.quake-mag { font-weight: 700; color: var(--danger); min-width: 44px; }
+
+.nearby-badge {
+  padding: 2px 8px;
+  background: rgba(129, 201, 149, 0.15);
+  color: var(--safe);
+  border-radius: 20px;
+  font-size: 0.7rem;
+  white-space: nowrap;
+}
+
+.updated { text-align: center; color: var(--text-dim); font-size: 0.75rem; }
+
+/* ---------------- Contacts ---------------- */
+
+.contact-form { display: flex; gap: 8px; margin-bottom: 14px; }
+.contact-form input {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: var(--panel-alt);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 0.88rem;
+}
+.contact-form input:focus { outline: none; border-color: var(--blue); }
+.contact-form button {
+  padding: 10px 20px;
+  border-radius: 20px;
+  border: none;
+  background: var(--blue);
+  color: #131418;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.remove-contact-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--danger);
+  border-radius: 20px;
+  padding: 4px 12px;
+  cursor: pointer;
+  font-size: 0.72rem;
+}
+
+/* ---------------- Login page ---------------- */
+
+.auth-page { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+
+.auth-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 36px 32px;
+  width: 100%;
+  max-width: 380px;
+  text-align: center;
+}
+
+.auth-card h1 { font-size: 1.6rem; }
+.auth-card h1 span { color: var(--blue); }
+.auth-card .subtitle { color: var(--text-muted); margin-top: 6px; font-size: 0.85rem; }
+
+.auth-tabs {
+  display: flex;
+  margin: 24px 0 20px 0;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.auth-tab {
+  flex: 1;
+  padding: 10px;
+  background: var(--panel-alt);
+  color: var(--text-muted);
+  border: none;
+  cursor: pointer;
+  font-family: var(--font);
+}
+.auth-tab.active { background: var(--blue); color: #131418; font-weight: 700; }
+
+.auth-form { display: flex; flex-direction: column; gap: 12px; }
+.auth-form input {
+  padding: 12px 16px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: var(--panel-alt);
+  color: var(--text);
+  font-family: var(--font);
+}
+.auth-form input:focus { outline: none; border-color: var(--blue); }
+.auth-form button {
+  padding: 12px;
+  border-radius: 20px;
+  border: none;
+  background: var(--blue);
+  color: #131418;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 6px;
+}
+.auth-error { color: var(--danger); font-size: 0.78rem; min-height: 1.2em; }
+
+.data-list::-webkit-scrollbar { width: 6px; }
+.data-list::-webkit-scrollbar-track { background: var(--panel-alt); }
+.data-list::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }

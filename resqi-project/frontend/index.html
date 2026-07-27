@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ResQI — Live Risk Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="brand">Res<span>QI</span></div>
+    <div class="header-actions">
+      <span id="user-name-label"></span>
+      <button id="logout-btn" class="ghost-btn">Log out</button>
+    </div>
+  </div>
+
+  <section class="weather-hero">
+    <div class="hero-location" id="location-label">Detecting your location...</div>
+    <div class="hero-temp"><span id="temp">--</span>°</div>
+    <div class="hero-condition" id="condition-label">Loading conditions...</div>
+    <div class="hero-chips">
+      <div class="hero-chip">
+        <div class="chip-value"><span id="humidity">--</span>%</div>
+        <div class="chip-label">Humidity</div>
+      </div>
+      <div class="hero-chip">
+        <div class="chip-value"><span id="wind">--</span> km/h</div>
+        <div class="chip-label">Wind</div>
+      </div>
+      <div class="hero-chip">
+        <div class="chip-value"><span id="rain">--</span> mm</div>
+        <div class="chip-label">Rain</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="risk-banner">
+    <div class="risk-banner-inner" id="risk-banner">
+      <div>
+        <div class="risk-tag" id="risk-level">Loading...</div>
+        <div class="risk-sub" id="risk-score"></div>
+      </div>
+      <div class="risk-sub" id="last-updated"></div>
+    </div>
+    <ul class="precaution-list" id="risk-reasons-list" style="margin-top: 8px;"></ul>
+  </div>
+
+  <main>
+
+    <section class="panel sos-panel">
+      <h2>Emergency</h2>
+      <button id="sos-btn" class="sos-btn">🚨 Send SOS to My Emergency Contacts</button>
+      <button id="route-btn" class="route-btn">🧭 Find Safe Route Away From Danger</button>
+      <button id="test-high-risk-btn" class="route-btn" style="margin-top: 8px;">🧪 Test: Simulate HIGH Risk (Push + Auto-Route)</button>
+      <p class="sos-status" id="sos-status"></p>
+      <p class="route-status" id="route-status"></p>
+    </section>
+    <section class="panel">
+      <h2>🤖 AI Safety Briefing</h2>
+      <button id="agent-btn" class="route-btn">Get AI Assessment (Live Data)</button>
+      <button id="agent-test-earthquake-btn" class="route-btn" style="margin-top: 8px;">🧪 Test: Simulate Earthquake</button>
+      <button id="agent-test-storm-btn" class="route-btn" style="margin-top: 8px;">🧪 Test: Simulate Storm</button>
+      <div id="agent-result" style="margin-top: 14px; display: none;">
+        <p id="agent-briefing" style="color: var(--text); font-size: 0.92rem; line-height: 1.5;"></p>
+        <p id="agent-action" style="color: var(--blue); font-weight: 600; margin-top: 10px; font-size: 0.9rem;"></p>
+        <p id="agent-escalate-note" style="color: var(--danger); font-size: 0.85rem; margin-top: 8px; display: none;"></p>
+      </div>
+      <p class="route-status" id="agent-status"></p>
+    </section>
+
+    <section class="panel">
+      <h2>Live Map — India</h2>
+      <div id="map"></div>
+    </section>
+
+    <section class="panel">
+      <h2 id="precautions-title">Precautions</h2>
+      <div class="precaution-type" id="precaution-type">General</div>
+      <ul class="precaution-list" id="precaution-list"></ul>
+    </section>
+
+    <section class="panel">
+      <h2>Recent Significant Earthquakes (M4.5+)</h2>
+      <ul class="data-list" id="quake-list"><li>Loading...</li></ul>
+    </section>
+
+    <section class="panel">
+      <h2>Emergency Contacts</h2>
+      <form id="add-contact-form" class="contact-form">
+        <input type="text" id="contact-name" placeholder="Name" required>
+        <input type="email" id="contact-email" placeholder="Email" required>
+        <button type="submit">Add</button>
+      </form>
+      <ul class="data-list" id="contacts-list"><li>Loading...</li></ul>
+    </section>
+
+    <section class="panel">
+      <h2>Risk History</h2>
+      <ul class="data-list" id="history-list"><li>Loading...</li></ul>
+    </section>
+
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+  <script src="precautions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
